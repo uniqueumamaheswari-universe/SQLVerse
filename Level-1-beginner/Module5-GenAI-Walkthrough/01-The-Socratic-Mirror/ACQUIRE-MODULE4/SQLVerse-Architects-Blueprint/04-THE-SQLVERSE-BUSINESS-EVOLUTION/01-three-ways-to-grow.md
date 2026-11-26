@@ -5,6 +5,10 @@
 
 ---
 
+*You have the mathematics, the grain and the investigations. This folder is where Level 1 ends and the business begins: the story of how an enterprise came to exist, told from inside the room. Nothing here is required reading for the folders before it, and nothing here repeats them. It is the crossing into what comes next.*
+
+---
+
 # The SQLVerse Business Evolution
 
 ## Where Mathematics Meets the Business
@@ -12,6 +16,7 @@
 > **This is the story that the Cartesian product examples of [Part 3, §4, Cartesian Product](../01-RELATIONAL-MATHEMATICS/03-tuples-relations.md) and the association walkthrough of [Part 4, §7, Association](../01-RELATIONAL-MATHEMATICS/04-associations.md) pointed to but did not tell.**
 
 ---
+
 ## Where it all started
 
 Go back to Relational Mathematics, Part 3, §4. Two small examples were set side by side there, and one sentence was left hanging.
@@ -45,11 +50,11 @@ Here is the difference.
 | **The customers** | One illustrative customer set | One illustrative customer set |
 | **The products** | Three Electronics items, sold by one business | Three product lines, each brought by a different business |
 | **Where the products live** | One database, one domain | Three separate worlds, each with its own database |
-| **What "offering a product" means** | Adding a row to a catalogue the business already owns | Reaching into a business that was once somebody else's |
+| **What "offering a product" means** | Adding a row to a catalogue the business already owns | Reaching into a business that is somebody else's |
 
 In E-Store, every product comes from the same house. The nine pairs represent possible customer-product combinations within one business. They are not proof that all nine combinations became actual offerings or purchases.
 
-In FinVERSE, the three products did not start in one house. An asset management company brought one. An individual insurance company brought another. A vehicle insurance company brought the third. Each was somebody else's business, with its own customers, its own records and its own idea of the world, before it became part of anything.
+In FinVERSE, the three products did not start in one house. An asset management company brought one. An individual insurance company brought another. A vehicle insurance company brought the third. Each is somebody else's business, with its own customers, its own records and its own idea of the world.
 
 The three customer identifiers in the example are an illustrative set for the mathematical exercise. They do not mean that the three businesses had already reconciled their customer records into one verified population. That question belongs to the story ahead.
 
@@ -85,7 +90,7 @@ Arjun looks up. "That is the only thing I want to ask."
 
 Then they all look at you.
 
-You were hired last week. Your title says integration data architect. Your real job, Raj explained, is to be the person in the room who can say what each decision does to the data before the decision is made. Raj and Arjun can read a schema. What the table lacks is someone whose whole job is to say what a decision does to the data *before* it is made.
+You were hired last week. Your title says integration data architect. Your real job, Raj explained, is to be the person in the room who can say what each decision does to the data before the decision is made. Raj and Arjun can read a schema. 
 
 ---
 
@@ -151,9 +156,11 @@ Raj takes the page back. He crosses out two of the three words and keeps the mid
 
 "We look at acquisition first," he says. "It is the one where the data cannot be waved away. The other two paths we can reason about on a napkin. This one we have to open up."
 
+*"Which means due diligence," Raj says. "Understand what we are signing up for before we commit."*
+
 "How many acquisitions?" Geetha asks.
 
-"Three. Three businesses that were somebody else's until recently."
+"Three. Three businesses that are somebody else's today."
 
 Arjun nods once. "Then the question for the next meeting is not how much they cost."
 

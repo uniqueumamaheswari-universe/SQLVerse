@@ -1,5 +1,10 @@
+
 # 🗄️🤖 SQL & GenAI Course
 **🎯 Quality Education for Anyone, Anywhere, Anytime — 💫 with Comfort, Convenience at no Cost**
+
+---
+
+*Continues from [01, Three Ways to Grow](01-three-ways-to-grow.md). Raj wrote one question above the three words: what exactly are we buying? This chapter opens the three data rooms to find out.*
 
 ---
 
@@ -15,7 +20,11 @@ Raj does not go in first. He never does. Geetha reads the nameplate upside down 
 
 *What exactly are we buying? Whose customers? Whose records?*
 
-Three businesses. Three rooms. Each was somebody else's until recently, and each still carries its own name: **Meridian**, an asset management company. **Lifeline**, an individual insurance company. **RoadSure**, a vehicle insurance company. Nothing here belongs to the platform yet. You are a guest reading someone else's house.
+Three businesses. Three rooms. Each is somebody else's business, and each carries its own name. Nothing here belongs to the platform yet. You are a guest reading someone else's house.
+
+- **Meridian**, an asset management company. 
+- **Lifeline**, an individual insurance company. 
+- **RoadSure**, a vehicle insurance company. 
 
 ---
 
@@ -115,9 +124,7 @@ She stops. "Customers."
 
 ## The lens
 
-You have met this before, in two places.
-
-In [Relational Mathematics, Part 2, §3.1, Enter the Set Laboratory](../01-RELATIONAL-MATHEMATICS/02-set-operations.md), the file stopped to ask *who is a customer?* and answered it for one world. In §3.5, Relative Complement, the same file showed that **the universe is not neutral**: change it, and the answer changes.
+You have met this idea in several places, and three of them land together here. In [Relational Mathematics, Part 2, §3.1, Enter the Set Laboratory](../01-RELATIONAL-MATHEMATICS/02-set-operations.md), the file stopped to ask *who is a customer?* In the same file, §3.5, Relative Complement, showed that **the universe is not neutral**: change it, and the answer changes.
 
 Here are three universes, and each has its own `Ω`.
 
@@ -131,7 +138,7 @@ Two ideas from earlier in the course land here at once.
 
 **Grain.** [Grain Foundations, Part 1, Grain Basics](../02-GRAIN-FOUNDATIONS/01-grain-basics.md) said the grain is not the key columns but what the row means in the real world. Three tables answer to the same word, `customer`, at three different grains. A row count is a count of whatever one row is.
 
-**Domain.** [Relational Mathematics, Part 4, §7, Association](../01-RELATIONAL-MATHEMATICS/04-associations.md) defined a domain as the set of values a column is permitted to hold. These three status columns have three domains. `Active` and `Live` may feel alike, and `Lapsed` and `Expired` may feel alike, but the sets are not the same sets, and nobody has said which words match.
+**Domain.** [Relational Mathematics, Part 4, §7, Association](../01-RELATIONAL-MATHEMATICS/04-associations.md) defined a domain as the set of values a column is permitted to hold. These three status columns have three domains. **`Active` and `Live` may feel alike, and so may `Lapsed` and `Expired`.** But a domain is the set of values a column is *permitted* to hold, not the values that happen to appear in an extract. Three permitted sets were declared by three companies, and nobody has said which words mean the same thing.
 
 **That is the second thing this folder shows. A company is a universe. Inside it, even the word "customer" is a choice about what one row stands for.**
 

@@ -399,6 +399,8 @@ FinVERSE begins with a deliberately focused banking model. As the business expan
 > A credit card is not a separate customer universe; it is simply another financial instrument attached to the core customer and transaction ecosystem. The credit card account is an extension of `accounts` (e.g., via `account_type = 'REVOLVING_CREDIT'`), linked to statement schedules and authorization logs.
 > 
 > * **Schema Invariant:** Same `customer_id`, same `transaction_id` pipeline—governed by credit limit constraints rather than deposit balances.
+> 
+> Credit-type card rows in Level 1 are partner-issued. FinVERSE's own revolving-credit product is a Level 3 build.
 
 **Takeaway:** A credit card is a revolving credit ledger attached to a balance. By classifying it as an extension of the `accounts` model, the entire transaction engine remains reusable.
 
@@ -406,7 +408,7 @@ FinVERSE begins with a deliberately focused banking model. As the business expan
 
 ### 📈 Architect's Note — Wealth Management
 
-> Investment products extend FinVERSE through specialized `portfolios`, `holdings`, and `asset_classes` tables. However, the core identity anchor remains untouched: every portfolio traces back to the primary `customer_id` established during initial onboarding.
+> Investment products extend FinVERSE through specialized `portfolios`, `holdings`, and `asset_classes` tables. However, the core identity anchor remains untouched: every portfolio traces back to one verified customer identity, whether the product was built in-house or arrived through an acquisition.
 > 
 > * **Schema Invariant:** New domain entities retain a foreign-key relationship back to the foundational `customers` entity.
 
@@ -481,4 +483,3 @@ For a detailed walkthrough of the data model, refer to the **FinVERSE Schema Gui
 *Part of our mission for 🎯 Quality Education for Anyone, Anywhere, Anytime — 💫 with Comfort, Convenience at no Cost.*
 
 **SQLVerse | FinVERSE Blueprint | Level 1 | ACCELERATE Phase**
-

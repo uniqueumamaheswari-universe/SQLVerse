@@ -1,5 +1,4 @@
 
-
 # 🗄️🤖 SQL & GenAI Course
 **🎯 Quality Education for Anyone, Anywhere, Anytime — 💫 with Comfort, Convenience at no Cost**
 
@@ -24,6 +23,7 @@ The repository is organised around three principles:
 | **Separation of Concerns** | Philosophy, learning assets, and reusable frameworks live in distinct folders. |
 | **Single Source of Truth** | Every artifact lives in exactly one place — no duplication. |
 | **Scalability** | The repository is designed to grow. |
+| **Databases With Their Universe** | Every database build, baseline or evolved, lives in its universe folder under  `resources/` . Records, proofs and requirements about how it evolved live in  `evolution/`. |
 
 ---
 
@@ -38,6 +38,7 @@ sqlverse-foundation/
 │
 ├── core/                               → Foundational philosophy
 ├── resources/                          → What students use
+├── evolution/                          → How each universe evolves (maintainer records, no databases)
 ├── projects/                           → Reusable frameworks (future)
 ├── docs/                               → Maintainer documentation
 └── ...                                 → Designed to grow
@@ -47,6 +48,7 @@ sqlverse-foundation/
 |--------|---------|
 | **`core/`** | Foundational documents that explain the philosophy, principles, and evolution of SQLVerse |
 | **`resources/`** | Learning assets — Blueprints, Schema Guides, and Databases for each universe |
+| **`evolution/`** | Maintainer records of how each universe evolves: Evolution Blueprints and Records, receiving records for approved Folder 3 resolutions, Business Evolution requirements, and the Inheritance Manifest. Databases stay in  `resources/`. |
 | **`projects/`** | Reusable templates and frameworks developed during ANALYZE and ARCHITECT phases |
 | **`docs/`** | Maintainer documentation — including this document |
 | **`...`** | Additional top‑level folders may be added as the SQLVerse evolves |
@@ -61,6 +63,7 @@ sqlverse-foundation/
 |------|---------|
 | `SQLVERSE_BUSINESS_MULTIVERSE.md` | The Manifesto — the constitution of enterprise data judgment |
 | `00-SQLVerse-Business-Suite-Guide.md` | The Introduction — the cinematic welcome to the SQLVerse |
+| `cast/CAST_OF_CHARACTERS.md` | The canonical registry of recurring characters and data subjects |
 
 
 **Future additions to `core/`:**
@@ -74,6 +77,7 @@ sqlverse-foundation/
 core/
 ├── SQLVERSE_BUSINESS_MULTIVERSE.md
 └── 00-SQLVerse-Business-Suite-Guide.md
+└── cast/
 ... (future)
      ├── learning-philosophy.md
      ├── pedagogical-frameworks.md
@@ -88,38 +92,45 @@ core/
 
 #### Data Models
 
-```
+```text
 resources/
-├── data-models/
-│   ├── flagship-universes/
-│   │   ├── 1-e-store/
-│   │   │   ├── level1_estore_apply.db
-│   │   │   ├── E-Store_Blueprint.md
-│   │   │   └── E-Store_Schema.md
-│   │   ├── 2-hospital-planet/
-│   │   │   ├── hospital_planet.db
-│   │   │   ├── Hospital_Planet_Blueprint.md
-│   │   │   └── Hospital_Planet_Schema.md
-│   │   ├── 3-real-estate-planet/
-│   │   │   ├── real_estate_planet.db
-│   │   │   ├── Real_Estate_Planet_Blueprint.md
-│   │   │   └── Real_Estate_Planet_Schema.md
-│   │   └── 4-finverse/
-│   │       ├── finverse.db
-│   │       ├── FinVERSE_Blueprint.md
-│   │       ├── FinVERSE_Schema.md
-│   │       └── satellites/
-│   │           ├── L2-fraud-detection/
-│   │           ├── L2-credit-cards/
-│   │           ├── L3-portfolio-management/
-│   │           └── L3-international-transfers/
-│   │
-│   └── mini-universes/
-│       ├── L1-airlines-management/
-│       ├── L2-hotel-management/
-│       └── L3-manufacturing/
-│
-
+└── data-models/
+    ├── flagship-universes/
+    │   ├── 1-e-store/
+    │   │   ├── level1_estore_apply.db
+    │   │   ├── E-Store_Blueprint.md
+    │   │   └── E-Store_Schema.md
+    │   ├── 2-hospital-planet/
+    │   │   ├── hospital_planet.db
+    │   │   ├── Hospital_Planet_Blueprint.md
+    │   │   └── Hospital_Planet_Schema.md
+    │   ├── 3-real-estate-planet/
+    │   │   ├── real_estate_planet.db
+    │   │   ├── Real_Estate_Planet_Blueprint.md
+    │   │   └── Real_Estate_Planet_Schema.md
+    │   └── 4-finverse/
+    │       ├── finverse.db                   current baseline build
+    │       ├── FinVERSE_Blueprint.md
+    │       ├── FinVERSE_Schema.md
+    │       ├── baseline/
+    │       │   ├── finverse_v1.0.sql
+    │       │   └── finverse_v1.0.1.sql
+    │       ├── evolved/
+    │       │   ├── finverse_v1.1.db
+    │       │   └── finverse_v1.2.db
+    │       └── satellites/
+    │           ├── L3-credit-cards/
+    │           ├── L3-fraud-detection/
+    │           ├── L3-portfolio-management/
+    │           └── L3-international-transfers/
+    │
+    └── mini-universes/
+        ├── L1-airlines-management/
+        ├── L2-hotel-management/
+        ├── L2-asset-management/        pre-acquisition world
+        ├── L2-individual-insurance/    pre-acquisition world
+        ├── L2-vehicle-insurance/       pre-acquisition world
+        └── L3-manufacturing/
 ```
 
 | Folder | Purpose |

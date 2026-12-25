@@ -239,15 +239,6 @@ The **Database** is the **terrain**. It is the living world you explore, query, 
 ```
 Level-1-beginner/sqlverse-foundation/resources/data-models/flagship-universes
 ```
-
-Inside this folder, you will find:
-
-- `blueprints/` – ER Diagrams and Schema Guides for every universe
-- `databases/` – The SQLite database files for each universe
-- `schemas/` – Detailed schema definitions
-
-for all the Flagship Business Universes.
-
 Inside this folder, each Flagship Business Universe has its own dedicated sub‑folder:
 
 ```
@@ -537,7 +528,7 @@ The enhanced E‑Store, along with all new universes (FinVERSE, Hospital Planet,
 - Transaction Fraud Detection
 - Customer Lifetime Value Analysis
 
-**Evolution:** Adds credit cards, fraud detection, and international money transfer in Level 2; portfolio risk modelling and predictive analytics in Level 3.
+**Evolution:** Later levels bring new businesses and in-house products into FinVERSE, extend its lending, and add advanced products and partnerships.
 
 > *"Every transaction reminds us that precision is not optional—it is trust made visible."*
 
@@ -591,7 +582,7 @@ As you progress through **Level 2** and **Level 3**, the flagship universes them
 
 **Each level unlocks new continents, new maps, new economies.**
 
-For example, **Credit Cards**, **Fraud Detection**, and **International Money Transfer** may be added to FinVERSE at Level 2 or Level 3.
+For example, **Credit Cards**, **Fraud Detection**, and **International Money Transfer** may be added to FinVERSE in later levels.
 
 ---
 
@@ -632,8 +623,8 @@ Across the SQLVerse Business Multiverse, three distinct growth paths recur — r
 | Growth Path | What Happens | Schema Consequence |
 |-------------|--------------|---------------------|
 | **Organic** | The business builds a new domain in-house. | Extends the existing core entity via foreign key. The identity pipeline is undisturbed. |
-| **Inorganic (Acquisition)** | The business acquires an existing Mini-Universe. | Two already-populated worlds must be reconciled. Identities are matched, keys remapped, histories preserved under a single canonical identity. |
-| **Partnership (Strategic Stake)** | The business takes a stake in another business without absorbing it. | The partner continues operating independently. The schema reflects only a data-sharing interface — not full ownership. |
+| **Inorganic (Acquisition)** | The business acquires an existing Mini-Universe. | Two already-populated worlds must be reconciled. Identities are matched and linked to a single canonical identity. Source keys and histories are preserved. |
+| **Partnership (Strategic Agreement)** | The business partners with another business without absorbing it. | The partner continues operating independently. The schema reflects only a data-sharing interface — not full ownership. |
 
 > **Organic growth extends an empty slot.**
 > **Inorganic growth reconciles two full worlds.**

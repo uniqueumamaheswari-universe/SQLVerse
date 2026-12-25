@@ -41,6 +41,8 @@ This blueprint fixes the business direction of FinVERSE across Levels 1, 2 and 3
 | **Level 2** | Integrate and build | Acquisition; organic phase 1 | Start from the approved Level 1 state, reconcile three acquired divisions under one identity bridge, launch the FinVERSE Debit card, record partner-issued Prepaid and Credit cards with their issuer, and make additive changes |
 | **Level 3** | Innovate and extend | Organic phase 2; partnership | Build the FinVERSE Credit Card and wealth capabilities, and integrate partners without giving up customer ownership |
 
+These Level identities describe how the business evolves. They are not the SQL curriculum: each Level's SQL skills are taught on the evolved universe.
+
 ## 4. Staged card evolution
 
 The Level 1 dataset records Debit, Credit and Prepaid cards. It does not record who issued them.
@@ -105,13 +107,16 @@ flowchart TB
 
 ### 6.1 Folder 3: FinVERSE case studies
 
-| Case | Problem type | What the investigation finds | Approved handoff |
-| --- | --- | --- | --- |
-| **06 The Liquidity Illusion** | Schema Gap | `loan_payments` records one lumped amount, so cash collected cannot be told from recognised revenue | Payment composition (Contract A) |
-| **07 The Risk-Ticket Ambiguity** | Requirement Ambiguity | The data holds a risk score and a ticket status, but 'high risk' has no business criterion | Approved business rule, no DDL (Contract B) |
-| **08 The Payer Identity Gap** | Relationship Gap (classification set in its ADR) | A loan can name one borrower, and a payment names no payer | Multi-party loan participation and payer attribution (Contract A) |
+| Case | Gap class (FW-001 Section 4) | Classification (Architectural Gap Framework) | What the investigation finds | Approved handoff |
+| --- | --- | --- | --- | --- |
+| **06 The Liquidity Illusion** | `GRAIN_GAP` or `ATTRIBUTE_GAP` | Schema Satellite | `loan_payments` records one lumped amount, so cash collected cannot be told from recognised revenue | Payment composition (Contract A) |
+| **07 The Risk-Ticket Ambiguity** | `REQUIREMENT_GAP` | Requirement Satellite | The data holds a risk score and a ticket status, but 'high risk' has no business criterion | Approved business rule, no DDL (Contract B) |
+| **08 The Payer Identity Gap** | `RELATIONSHIP_GAP` | Core Case Study *(provisional)* | A loan can name one borrower, and a payment names no payer | Multi-party loan participation and payer attribution (Contract A) |
+
 
 Case 08 decides who may be a party to a loan (customers only, or also people who are not customers); whether the payer must be a party to the loan; whether one payment can have several payers; and the table names and roles that follow. Its contract comes from the Charter amendment that authorises it. Payer attribution and payment composition stay independent concerns (FV-03).
+
+The primary forensic gap and the decision type are set in each case's file 03 and ADR (FW-001 Sections 4 and 6).
 
 ### 6.2 Folder 04: business requirements
 
@@ -240,6 +245,8 @@ Versioning follows the Foundation Versioning Standard in the Repository Standard
 
 **Merge order.** Cases 06 and 08 both change `loan_payments`. The provisional order is 06 then 08, because 06 changes what a payment row records while 08 changes whom it belongs to. The order is a recorded decision (FV-18), confirmed when Case 08's ADR is approved.
 
+The Ledger records each Target Version as provisional. The Evolution Record assigns the final version at merge.
+
 **Decisions**
 
 | ID | Decision | Status |
@@ -301,13 +308,14 @@ Versioning follows the Foundation Versioning Standard in the Repository Standard
 
 On locking, align the companion documents.
 
-- **Repository Standards:** add `universe-evolution/` under `resources/data-models/`, with `level1-resolved-datasets/` and the resolved-dataset file naming; add the Foundation Versioning Standard; move the satellite targets for credit cards and fraud detection from Level 2 to Level 3; decide where the three acquired source schemas live.
-- **Architectural Decision Ledger:** register ADR-FV-06, ADR-FV-07 and ADR-FV-08, and the planned ADR-FV-L2-01 to ADR-FV-L2-04.
-- **Manifesto:** state that the FinVERSE Debit card launches in Level 2, that Prepaid stays partner-issued, and that Credit Cards, fraud detection and international transfers arrive in Level 3.
+- **Repository Standards:** add `universe-evolution/` under `resources/data-models/`, with `level1-resolved-datasets/` and the resolved-dataset file naming; add the Foundation Versioning Standard; move the satellite targets for credit cards and fraud detection from Level 2 to Level 3.
+- **Architectural Decision Ledger:** register ADR-ES-01 to ADR-FV-08, the eight case-study decisions, in the FW-001 Section 6 format. The planned ADR-FV-L2-01 to ADR-FV-L2-04 are held in the FinVERSE Evolution Record and enter the Level 2 ledger when decided.
+- **FW-001:** v1.1, covering resolved-dataset storage, the lineage diagram, the SUPERSEDED status and the provisional Target Version.
+- **Manifesto:** replace the FinVERSE evolution line with a general statement that later levels bring new businesses, in-house products and partnerships; change "at Level 2 or Level 3" to "in later levels"; in the growth-path table, say source keys are preserved and rename the third path a strategic agreement; delete the repository-location bullets that list folders that do not exist. The Manifesto is student-facing, so it names no Level 2 or Level 3 design.
 - **FinVERSE Blueprint:** align the Level 2 and Level 3 placement; correct the Wealth Management note, which assumes every customer was onboarded by FinVERSE; place SME Banking in this roadmap or remove it; replace the case-study list.
 - **FinVERSE Schema Guide:** move `fraud_signals` to Level 3; move the investment tables to Level 2; fix the Level 3 Demat step in the customer walkthrough.
 - **Cast registry:** add the dataset-name rules (story characters are not dataset rows).
-- **Blueprint Charter:** v1.2, covering Case 08, the receiving record, and the merge-order and requirements principles.
+- **Blueprint Charter:** v1.2, covering Case 08, the handoff package, and the merge-order and requirements principles.
 - **ACCELERATE:** Modules 2 and 3 need no change, because the flagship databases are untouched. Module 4 lessons link only to `level1-resolved-datasets/`.
 
 
@@ -326,4 +334,4 @@ That is a progression in architectural responsibility, not only in SQL complexit
 ---
 *Part of our mission for 🎯 Quality Education for Anyone, Anywhere, Anytime — 💫 with Comfort, Convenience at no Cost.*
 
-**SQLVerse | Architecture | Evolution | FinVERSE Blueprint (v1.0 — FROZEN)**
+**SQLVerse | Foundation | Universe Evolution | FinVERSE Evolution Blueprint**

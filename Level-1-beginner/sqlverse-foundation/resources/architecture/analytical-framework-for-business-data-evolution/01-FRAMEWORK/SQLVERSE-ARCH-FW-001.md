@@ -11,7 +11,7 @@
 **Document ID:** `SQLVERSE-ARCH-FW-001`  
 **Classification:** Core Intellectual Asset & Architectural Standard  
 **Content:** SQLVerse Architectural Standard — Methodology  
-**Version:** 1.0  
+**Version:** 1.1   
 **Status:** FROZEN  
 
 ---
@@ -22,7 +22,9 @@ The Framework is a central, cross-level intellectual asset inside `sqlverse-foun
 
 This framework is not just a single module's curriculum—it is the systematic, repeatable engineering methodology that governs how the entire SQLVerse curriculum thinks about data modeling, business domain evolution, schema migrations, and analytical correctness.
 
-**Scope:** SQLVerse Foundation, Level 1 (DDL & Engine State), Level 2 (Analytical Processing), Level 3 (Production Engineering)
+**Scope:**  SQLVerse Foundation, Level 1 (DDL & Engine State), Level 2 (Analytical Processing), Level 3 (Production Engineering). 
+
+This framework governs how evolution is investigated and recorded. It does not define the business identity of any Level for a universe.
 
 ---
 
@@ -30,7 +32,7 @@ This framework is not just a single module's curriculum—it is the systematic, 
 
 In production data engineering, analytical query failures are rarely caused by simple SQL syntax errors. They are almost always caused by **Grain Misalignment**, **Temporal Blindness**, or **Missing Business Mechanics**.
 
-The **SQLVerse Master Investigative Framework** defines the universal protocol for diagnosing data model limitations, evaluating trade-offs, and evolving database schemas across all SQLVerse business universes.
+The **SQLVerse Investigative Framework** defines the universal protocol for diagnosing data model limitations, evaluating trade-offs, and evolving database schemas across all SQLVerse business universes.
 
 ---
 
@@ -43,7 +45,7 @@ flowchart LR
     end
 
     subgraph STATE["🗄️ CANONICAL STATE"]
-        B["Level 1 Foundation DB (v1.0 → v1.1 → v1.2)"]
+        B["Level 1 baseline (v1.0, never modified)<br/>and Level 1 resolved dataset"]
     end
 
     subgraph ENGINE["⚙️ ANALYTICAL ENGINE"]
@@ -51,7 +53,7 @@ flowchart LR
     end
 
     A -->|"Forensic Gap Diagnosis"| B
-    B -->|"Versioned DDL & Executable"| C
+    B -->|"Approved migrations & resolved dataset"| C
 
     style LAB fill:#e1f5fe,stroke:#2196f3
     style STATE fill:#e8f5e8,stroke:#4caf50
@@ -69,8 +71,8 @@ To maintain software engineering rigor, SQLVerse enforces a strict three-layer s
 | Layer | Role |
 |-------|------|
 | **1. The Investigation Laboratory (Blueprint Layer)** | The sandbox where data model deficits are identified, diagnostic queries are executed, alternatives are weighed, and Architectural Decision Records (ADRs) are logged. |
-| **2. The Foundation Layer (`sqlverse-foundation`)** | The single source of truth holding canonical schema DDLs, versioned SQLite binaries (`.db`), data dictionaries, and historical evolution records. |
-| **3. The Execution & Consumption Layer (Levels 2 & 3)** | The analytical runtime where queries, window functions, cohorts, and pipelines consume the evolved schema state defined by the Foundation. |
+| **2. The Foundation Layer (`sqlverse-foundation`)** | The single source of truth holding canonical schema DDLs, the Level 1 resolved datasets, rebuild records, data dictionaries, and historical evolution records. |
+| **3. The Execution & Consumption Layer (Levels 2 & 3)** | The analytical runtime where queries, window functions, cohorts, and pipelines inherit the resolved Level 1 state defined by the Foundation, analyse it, and evolve it further under this framework. |
 
 ---
 
@@ -124,6 +126,8 @@ Every diagnostic investigation and schema evolution across all business universe
  11. DECISION & HAND-OFF     ──► Log ADR entry and issue migration DDL or Business Rule View.
 ```
 
+> **Before the pipeline.** A request that cannot be answered is first examined with the Data Gap Audit, a short form of steps 02 to 07. If the audit finds a data-model limitation, the full pipeline begins and Contract Type A is the expected contract. The investigation might still end in a `DERIVATION` or a rejection. If it finds a requirement limitation, the pipeline also applies, with Contract Type B. If it finds a SQL limitation, the query is refined and no investigation is needed.
+
 ---
 
 ## 3. The Core Invariant: Grain Diagnostic Framework
@@ -168,6 +172,8 @@ More aggregation
 | **2. Query Grain vs. Table Grain** | Table Grain is the physical level stored on disk. Query Grain is the aggregation level defined by `GROUP BY`. You can aggregate fine-grained data up to coarse query grain, but **you can never disaggregate coarse data down to fine query detail if the underlying grain was never stored.** |
 | **3. Join Multiplication Risk** | Joining a coarse table directly to a fine table without adjusting aggregation logic causes fan-out duplicate summation (e.g., repeating order shipping fees per line item). |
 
+The reusable procedure for applying these rules is the [Structured Grain Analysis Pattern](../02-PATTERNS/GRAIN/STRUCTURED_GRAIN_ANALYSIS_PATTERN.md) (PATTERN-001).
+
 ---
 
 ## 4. Precision Gap Taxonomy
@@ -184,6 +190,16 @@ When a query fails to answer a critical business question, the failure must be c
 | **`REQUIREMENT_GAP`** | Is the business criterion or metric definition itself ambiguous or missing? | The schema is capable, but business logic lacks a standardized formula. |
 
 > 📌 **Taxonomic Note:** A complex real-world outage may span multiple dimensions (e.g., a `TEMPORAL_GAP` manifesting at the wrong `GRAIN`), but every investigation must isolate the **Primary Forensic Gap** driving the architectural change.
+
+### Relationship to the Architectural Gap Framework
+
+The Architectural Gap Framework sorts an investigation into one of three kinds: a Schema Satellite, a Requirement Satellite or a Core Case Study. The six classes above name the gap itself. Both apply: the kind classifies the investigation, and the class names the primary forensic gap.
+
+| Kind (Architectural Gap Framework) | Typical gap class |
+|---|---|
+| Schema Satellite | `ATTRIBUTE_GAP`, `TEMPORAL_GAP`, `GRAIN_GAP`; `RELATIONSHIP_GAP` where only a link is missing |
+| Requirement Satellite | `REQUIREMENT_GAP` |
+| Core Case Study | `ENTITY_GAP`; `RELATIONSHIP_GAP` where a whole new association structure is needed |
 
 ---
 
@@ -259,16 +275,17 @@ Every structural change or rule definition is categorized into one of seven deci
 
 ```markdown
 ### ADR-[ID]: [Title]
-- **Status:** APPROVED | REJECTED
+- **Status:** APPROVED | REJECTED | SUPERSEDED
 - **Domain Universe:** [E-Store | Real Estate | Hospital | FinVERSE]
 - **Decision Type:** [From Decision Taxonomy]
 - **Baseline Version:** [e.g., v1.0]
-- **Target Version:** [e.g., v1.1 | N/A for Rule Clarifications]
+- **Target Version:** [provisional, e.g., v1.1; the Evolution Record assigns the final version at merge | N/A for Rule Clarifications]
 - **Observed Failure:** Statement of operational or financial breakdown.
 - **Root Cause & Gap:** Primary Gap taxonomy classification.
 - **Decision Rationale:** Justification for selected trade-off.
 - **Foundation Artifact:** Path to migration script or approved business rule view.
 ```
+An entry is edited only to correct a typographical error or to mark it SUPERSEDED. A new decision is a new entry.
 
 ---
 
@@ -277,11 +294,16 @@ Every structural change or rule definition is categorized into one of seven deci
 To ensure complete historical traceability and zero silent schema corruption, universes evolve along explicit, versioned lineage paths:
 
 ```text
-[Universe Baseline v1.0]
+[Universe Baseline v1.0]      flagship database, never modified
          │
-         ├── Migration Event 1 (ADR-001) ──► Evolution Record v1.1 ──► [Universe v1.1.db]
+         ├── Values-only patch (v1.0.x), when a data defect is documented
          │
-         └── Migration Event 2 (ADR-002) ──► Evolution Record v1.2 ──► [Universe v1.2.db]
+         ├── Migration Event 1 (ADR) ──► Evolution Record ──► v1.1
+         │
+         └── Migration Event 2 (ADR) ──► Evolution Record ──► v1.2
+                                                 │
+                                                 ▼
+                    [Level 1 resolved dataset: final version only]
 ```
 
 ---
@@ -292,9 +314,9 @@ To ensure complete historical traceability and zero silent schema corruption, un
 
 | Principle | Description |
 |-----------|-------------|
-| **1. Baseline Integrity** | Baseline DDL files (`v1.0`) are **never directly edited**. |
+| **1. Baseline Integrity** | Baseline `v1.0` DDL and databases are never edited. A data defect is corrected only by a numbered, values-only patch (`v1.0.x`), built outside the flagship database. |
 | **2. Atomic Migration** | All DDL modifications are committed via atomic migration scripts in the Foundation repository. |
-| **3. Versioned Executable** | Every approved migration produces a new versioned SQLite binary (`.db`) for Level 2 and Level 3 query execution. |
+| **3. Verified Executable** | Approved migrations are applied in merge order to produce the Level 1 resolved dataset. The Foundation stores the final resolved database. Earlier versions are rebuilt from the baseline, the patch and the migrations, and verified by logical checksum. |
 
 ---
 
@@ -333,15 +355,14 @@ Decision Ledger
    = WHAT architectural judgment was made
 
 Evolution Record
-   = WHY the canonical state changed
-
+   = WHAT was merged to change the canonical state, citing the Ledger for why
+   
 Foundation
    = WHAT the approved state is
 
 Levels 1–3
    = HOW that state is consumed
 ```
-
 ---
 
 *Part of our mission for 🎯 Quality Education for Anyone, Anywhere, Anytime — 💫 with Comfort, Convenience at no Cost.*

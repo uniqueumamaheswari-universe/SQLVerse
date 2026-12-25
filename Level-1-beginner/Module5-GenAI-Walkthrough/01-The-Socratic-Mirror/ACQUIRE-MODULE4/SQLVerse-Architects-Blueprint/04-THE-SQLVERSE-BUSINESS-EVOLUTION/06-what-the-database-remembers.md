@@ -110,6 +110,8 @@ You lay the end state on the table. It is what the last six chapters built, with
 
 ## Three paths, one platform
 
+Annie has arrived without being announced. She is Geetha's friend and runs an events company, and she has partnered before. She put Ravi's pizza shop behind a birthday offer for students, and she ran the logistics for Simon's investor meet. In neither case did anyone give up a customer. She sits down as if the booth had been saved for her.
+
 Raj turns the page over. On the back are three lines in his handwriting.
 
 "We have done one of the three," he says. "A company we bought. The platform will grow the other ways too."
@@ -118,13 +120,11 @@ He reads them out. A credit card that FinVERSE builds itself. A lender that FinV
 
 "The first is easy to say," Arjun says. "It extends what we already know about our own customers."
 
-"She is right," Simon says. "Her guest list stayed hers and my investor list stayed mine. We agreed only what crossed."
-
 "The second is this chapter again," you say, "with more people and more records."
 
-Annie has arrived without being announced. She is Geetha's friend and runs an events company, and she has partnered before. She put Ravi's pizza shop behind a birthday offer for students, and she ran the logistics for Simon's investor meet. In neither case did anyone give up a customer. She sits down as if the booth had been saved for her.
+"The third," Annie says. "That is the only one where nobody gives up their customers."
 
-"The third," she says. "That is the only one where nobody gives up their customers."
+"She is right," Simon says. "Her guest list stayed hers and my investor list stayed mine. We agreed only what crossed."
 
 "Say more," Raj says.
 
@@ -195,7 +195,7 @@ flowchart TB
 
 *Conceptual, not a claim that the underlying systems have been merged. Each business keeps its own records and checks. The 'was' labels are for you. The customer sees only FinVERSE.*
 
-***A note on the core box.*** The core records card instruments alongside accounts and loans. The credit cards on the platform today are issued through partners. The organic path Raj sketched in the booth is a credit card that FinVERSE issues itself, with its own credit decision and its own brand.
+***A note on the core box.*** The core records card instruments alongside accounts and loans. Today those cards are issued through partners. The organic path Raj sketched in the booth is a card that FinVERSE issues itself, under its own credit decision and its own brand.
 
 The window is the customer-facing platform. The Passport is the common identity reference that enables the unified platform to recognise the customer across its businesses.
 
